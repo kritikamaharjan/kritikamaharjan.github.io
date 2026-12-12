@@ -1,576 +1,217 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Kritika Maharjan | C#/.NET Software Engineer</title>
-
-  <meta name="description" content="Portfolio of Kritika Maharjan, C#/.NET Software Engineer specializing in SQL Server, healthcare IT, EZ-CAP, claims, capitation, HIPAA EDI, and application support, with ongoing AWS cloud training and hands-on labs." />
-  <meta name="author" content="Kritika Maharjan" />
-
-  <meta property="og:title" content="Kritika Maharjan | C#/.NET Software Engineer" />
-  <meta property="og:description" content="C#/.NET Software Engineer with healthcare IT and SQL Server experience, currently building AWS cloud skills through training and hands-on labs." />
-  <meta property="og:type" content="website" />
-
-  <link rel="stylesheet" href="./style.css?v=4" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kritika Maharjan | .NET and AWS Project Portfolio</title>
+<meta name="description" content="Project-based portfolio of Kritika Maharjan, a .NET software engineer with healthcare claims and EDI experience, building AWS cloud and full-stack projects.">
+<style>
+:root{--bg:#f2f5f7;--sf:#fff;--ink:#0f2330;--mut:#566b78;--ln:#d3dde3;--ac:#0b7a85;--ac2:#b9770e;--acs:#dff1f2;--tg:#e7edf1}
+:root[data-theme=dark]{--bg:#0a1620;--sf:#102230;--ink:#e6eff4;--mut:#93a8b5;--ln:#223a4a;--ac:#4fc3cf;--ac2:#e8b04a;--acs:#12343d;--tg:#183041}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,5.5vw,3.9rem)}h2{font-size:clamp(1.7rem,3.5vw,2.4rem)}h3{font-size:1.3rem}
+a{color:var(--ac)}p{margin:0 0 1em;max-width:70ch}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;border-top:1px solid var(--ln)}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+nav .w{display:flex;align-items:center;gap:18px;height:58px}
+nav b{font-family:Georgia,serif;margin-right:auto}
+nav a{text-decoration:none;color:var(--mut);font-size:.92rem}nav a:hover{color:var(--ink)}
+button{font:inherit;cursor:pointer}
+#tg{border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:999px;padding:6px 14px}
+:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding:64px 0 72px;border:0}
+.hero p.lead{font-size:1.15rem;color:var(--mut)}
+.ph{width:100%;max-width:380px;aspect-ratio:1;object-fit:cover;border-radius:18px;justify-self:center;box-shadow:14px 14px 0 var(--acs),14px 14px 0 1px var(--ac)}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;background:var(--ac);color:var(--bg);text-decoration:none;font-weight:600;margin:6px 8px 0 0}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--ln)}
+.idx{margin-top:28px;border-left:3px solid var(--ac);padding-left:16px;color:var(--mut);font-size:.95rem}
+.idx b{color:var(--ink)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:20px}
+.box h3{font-size:1.1rem}.box p{font-size:.95rem;color:var(--mut);margin:0}
+.tag{display:inline-block;background:var(--tg);border-radius:6px;padding:2px 9px;font-size:.8rem;margin:0 6px 6px 0}
+.pill{font-size:.8rem;font-weight:600;color:var(--ac2)}
+.proj{background:var(--sf);border:1px solid var(--ln);border-radius:14px;margin-bottom:18px;overflow:hidden}
+.proj.f{border-color:var(--ac);border-width:2px}
+.proj>summary{list-style:none;cursor:pointer;padding:22px 24px;display:flex;gap:16px;justify-content:space-between;align-items:flex-start}
+.proj>summary::-webkit-details-marker{display:none}
+.proj>summary:after{content:"+";font-size:1.6rem;line-height:1;color:var(--ac)}
+.proj[open]>summary:after{content:"\2212"}
+.proj summary h3{margin:2px 0 6px}.proj summary p{margin:0;color:var(--mut);font-size:.95rem}
+.body{padding:4px 24px 26px;border-top:1px solid var(--ln)}
+.cols{display:grid;gap:8px 32px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.body h4{margin:22px 0 6px;font-size:1rem;color:var(--ac)}
+.body p,.body li{font-size:.96rem}.body ol,.body ul{padding-left:20px;margin:0}
+.arch{display:flex;flex-direction:column;gap:10px;background:var(--bg);border:1px dashed var(--ln);border-radius:10px;padding:16px}
+.lane{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.n{background:var(--sf);border:1px solid var(--ac);border-radius:8px;padding:6px 11px;font-size:.84rem}
+.ar{color:var(--ac2);font-weight:700}
+.shot{margin-top:6px;border:1px dashed var(--ln);border-radius:10px;min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:var(--mut);font-size:.88rem;background:var(--bg)}
+.shot img{max-width:100%;border-radius:8px;display:block}
+.note{background:var(--acs);border-radius:10px;padding:14px 18px;font-size:.93rem;max-width:none}
+.tl{border-left:2px solid var(--ln);padding-left:22px}.tl .box{margin-bottom:16px}
+footer{padding:40px 0;border-top:1px solid var(--ln);color:var(--mut);font-size:.9rem}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.ph{order:-1;max-width:240px}nav a.h{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-  <header class="site-header">
-    <nav class="navbar">
-      <a href="#home" class="logo" aria-label="Kritika Maharjan home">KM</a>
+<nav><div class="w"><b>Kritika Maharjan</b><a class="h" href="#projects">Projects</a><a class="h" href="#skills">Skills</a><a class="h" href="#experience">Experience</a><a class="h" href="#contact">Contact</a><button id="tg" aria-label="Toggle light or dark mode">Dark mode</button></div></nav>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+<main>
+<div class="w">
+<header class="hero" id="top">
+<div>
+<h1>I build and support .NET systems, and I am taking them to AWS.</h1>
+<p class="lead">.NET full-stack software engineer with 4.5 years in healthcare claims and EDI applications. This portfolio shows the hands-on projects behind my move into cloud-ready, API-first development.</p>
+<a class="btn" href="#projects">View projects</a><a class="btn o" href="#contact">Contact me</a>
+<div class="idx"><b>How to read this site:</b> every project is labeled as a training or personal project. My production work at employers is in its own section further down.</div>
+</div>
+<img class="ph" alt="Portrait of Kritika Maharjan" src="data:image/jpeg;base64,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">
+</header>
+</div>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#impact">Impact</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#cloud-learning">Cloud Learning</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+<section id="about"><div class="w">
+<h2>About me</h2>
+<p>I am a software engineer based in Stamford, Connecticut, with a Bachelor of Computer Engineering from Pokhara University. Since 2020 I have worked in C#, VB.NET, ASP.NET and SQL Server on healthcare applications covering claims processing, capitation adjudication and HIPAA-compliant X12 EDI transactions.</p>
+<p>Alongside that work I am building full-stack and cloud projects: Angular with ASP.NET Core APIs, and hands-on AWS labs in networking, compute, serverless and infrastructure as code. I am open to roles in Connecticut, New York or remote.</p>
+</div></section>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content reveal">
-        <div class="profile-wrapper">
-          <img src="./profile.jpg" alt="Photo of Kritika Maharjan" class="profile-photo" />
-        </div>
+<section id="projects"><div class="w">
+<h2>Featured projects and case studies</h2>
+<p>Open any project for the scenario, architecture, method, challenges and outcome. Featured projects are expanded first.</p>
+<div id="plist"></div>
+</div></section>
 
-        <p class="eyebrow">Open to Remote, Connecticut, and NYC Opportunities</p>
+<section id="skills"><div class="w">
+<h2>Technical skills in practical context</h2>
+<p>Each skill is tied to where I used it, so you can tell project practice from production work.</p>
+<div class="grid" id="sk"></div>
+</div></section>
 
-        <h1>Kritika Maharjan</h1>
+<section id="tools"><div class="w">
+<h2>Tools and technologies used across projects</h2>
+<div id="tl"></div>
+</div></section>
 
-        <h2>C#/.NET Software Engineer | Healthcare IT | AWS Cloud Technologies | SQL Server</h2>
+<section id="experience"><div class="w">
+<h2>Professional experience</h2>
+<p class="note">This section is paid, production work at employers. It is separate from the training and personal projects above.</p>
+<div class="tl" style="margin-top:22px">
+<div class="box"><span class="pill">Professional, 08/2021 to 02/2025</span><h3>Software Engineer, Cedar Gate Technologies (Nepal)</h3>
+<p>Maintained and enhanced healthcare applications EZ-CAP, EZ-NET and EZ-EDI in C#, VB.NET, .NET Framework, ASP.NET Web API and SQL Server. Wrote and tuned stored procedures, functions and views for claims adjudication, capitation and payments. Supported HIPAA-compliant X12 EDI workflows (837, 835, 270/271, 276/277, 278, 834 with TA1, 997/999 and 277CA acknowledgments), third-party payment API integrations, production issue investigation, code reviews and mentoring of junior developers.</p></div>
+<div class="box"><span class="pill">Professional, 08/2020 to 07/2021</span><h3>Software Developer, IMS Software (Kathmandu, Nepal)</h3>
+<p>Built ASP.NET Web APIs in C# connecting healthcare applications to third-party systems with JSON/XML exchange. Added Angular front-end features, wrote SQL Server stored procedures and queries, used Dapper, ADO.NET, LINQ and Entity Framework, and supported deployments and production releases.</p></div>
+</div>
+</div></section>
 
-        <p class="hero-summary">
-          Software Engineer with 4.5 years of experience in software development, SQL Server, REST APIs, and healthcare technology. Experienced in healthcare claims processing, capitation adjudication, EZ-CAP, HIPAA EDI transactions (837/835/277), SQL database development, application troubleshooting, and production issue resolution. Currently expanding my cloud knowledge through AWS Solutions Architect Associate (SAA-C03) training and hands-on infrastructure labs.
-        </p>
+<section id="edu"><div class="w">
+<h2>Certifications and education</h2>
+<div class="grid">
+<div class="box"><span class="pill">In progress</span><h3>AWS Solutions Architect Associate training</h3><p>ThinkCloudly, 2026. Training program with live hands-on projects. I have not listed an earned AWS certification.</p></div>
+<div class="box"><span class="pill">Completed</span><h3>Bachelor of Computer Engineering</h3><p>Pokhara University, 2018.</p></div>
+</div></div></section>
 
-        <div class="hero-buttons">
-          <a href="./Kritika_Resume.pdf?v=4" download class="btn btn-primary" id="downloadResume">
-            Download Resume
-          </a>
-          <a href="#contact" class="btn btn-secondary">
-            Contact Me
-          </a>
-        </div>
+<section id="contact"><div class="w">
+<h2>Contact</h2>
+<p>I am looking for .NET, healthcare IT or cloud-focused engineering roles in CT, NY or remote.</p>
+<a class="btn" href="mailto:kritika9775@gmail.com">Email me</a><a class="btn o" href="https://www.linkedin.com/in/kritikamaharjan/" target="_blank" rel="noopener">LinkedIn</a><a class="btn o" href="https://github.com/kritikamaharjan" target="_blank" rel="noopener">GitHub</a>
+</div></section>
+</main>
+<footer><div class="w">Kritika Maharjan, Stamford, CT. Static page, no tracking, no external requests.</div></footer>
 
-        <div class="hero-facts">
-          <span>Stamford, CT</span>
-          <span>Authorized to work in the U.S.</span>
-          <span>No sponsorship required</span>
-          <span>Open to CT / NYC / Remote</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="section-heading reveal">
-        <p class="section-label">About Me</p>
-        <h3>Healthcare-focused .NET engineer with strong SQL, application support, and production troubleshooting experience.</h3>
-      </div>
-
-      
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>
-            I am a Software Engineer with 4.5 years of experience in software development,
-            SQL Server, REST APIs, and healthcare technology. My experience includes
-            healthcare claims processing, capitation adjudication, provider payment
-            workflows, provider data, HIPAA EDI transactions (837/835/277), and
-            applications such as EZ-CAP, EZ-NET, and EZ-EDI.
-          </p>
-
-          <p>
-            I enjoy troubleshooting complex application and data issues, developing and
-            optimizing SQL stored procedures, maintaining legacy systems, supporting
-            production operations, and collaborating with cross-functional teams to
-            deliver reliable solutions.
-          </p>
-
-          <p>
-            I am expanding my skills in AWS cloud technologies through Solutions Architect
-            Associate (SAA-C03) training and hands-on labs. My learning includes Amazon S3
-            static website hosting, EC2, EBS, VPC networking, IAM, load balancing,
-            Auto Scaling, and other AWS services.
-          </p>
-
-          <p>
-            I am interested in opportunities across .NET software development, healthcare
-            technology, application support, and cloud-related roles where I can combine
-            my software engineering experience with my growing AWS knowledge.
-          </p>
-        </div>
-
-        <aside class="quick-card reveal">
-          <h4>What I Bring</h4>
-          <ul>
-            <li>4.5 years of software engineering experience</li>
-            <li>C#, VB.NET, .NET Framework, Web API, and REST APIs</li>
-            <li>SQL Server queries, stored procedures, views, functions, and optimization</li>
-            <li>Healthcare claims, capitation adjudication, provider data, and HIPAA EDI workflows</li>
-            <li>Production support, debugging, root-cause analysis, and technical documentation</li>
-            <li>AWS Solutions Architect Associate training and hands-on cloud labs</li>
-          </ul>
-        </aside>
-        </div>
-      </section>
-
-      <section class="section stats-section">
-        <div class="stats-grid reveal">
-          <div class="stat-card">
-            <strong>4.5 Years</strong>
-            <span>Software Engineering Experience</span>
-          </div>
-          <div class="stat-card">
-            <strong>.NET + SQL</strong>
-            <span>Backend Development & Data Support</span>
-          </div>
-          <div class="stat-card">
-            <strong>Healthcare IT</strong>
-            <span>Claims, Capitation, Provider Data, EDI</span>
-          </div>
-          <div class="stat-card">
-            <strong>Production Support</strong>
-            <span>Defects, Logs, SQL Issues, Root Cause Analysis</span>
-          </div>
-        </div>
-      </section>
-
-    <section class="section" id="skills">
-      <div class="section-heading reveal">
-        <p class="section-label">Technical Skills</p>
-        <h3>Skills aligned with .NET development, SQL Server, healthcare IT, and application support roles.</h3>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-card reveal">
-          <h4>Languages</h4>
-          <div class="skills">
-            <span>C#</span>
-            <span>VB.NET</span>
-            <span>T-SQL</span>
-            <span>JavaScript</span>
-            <span>HTML</span>
-            <span>CSS</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <h4>Frameworks & APIs</h4>
-          <div class="skills">
-            <span>.NET Framework</span>
-            <span>.NET Core</span>
-            <span>ASP.NET MVC</span>
-            <span>ASP.NET Web API</span>
-            <span>REST APIs</span>
-            <span>ADO.NET</span>
-            <span>Dapper</span>
-            <span>Blazor Basic Exposure</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <h4>Database & Data Access</h4>
-          <div class="skills">
-            <span>Microsoft SQL Server</span>
-            <span>SQL Queries</span>
-            <span>Stored Procedures</span>
-            <span>SQL Functions</span>
-            <span>SQL Views</span>
-            <span>Query Optimization</span>
-            <span>Entity Framework</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <h4>Healthcare IT</h4>
-          <div class="skills">
-            <span>EZ-CAP</span>
-            <span>EZ-NET</span>
-            <span>EZ-EDI</span>
-            <span>Healthcare Claims Processing</span>
-            <span>Capitation Adjudication</span>
-            <span>Provider Payment Workflows</span>
-            <span>Provider Data</span>
-            <span>HIPAA</span>
-            <span>EDI/X12 837</span>
-            <span>EDI/X12 835</span>
-            <span>EDI/X12 277</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <h4>AWS Cloud & Infrastructure</h4>
-          <div class="skills">
-            <span>AWS Fundamentals</span>
-            <span>Amazon S3</span>
-            <span>Static Website Hosting</span>
-            <span>Amazon EC2</span>
-            <span>Amazon EBS</span>
-            <span>EBS Snapshots</span>
-            <span>Amazon Machine Images (AMI)</span>
-            <span>Amazon EFS</span>
-            <span>EC2 Instance Store</span>
-            <span>Amazon RDS</span>
-            <span>Amazon DynamoDB</span>
-            <span>Amazon ElastiCache</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <h4>AWS Networking & Security</h4>
-          <div class="skills">
-            <span>Amazon VPC</span>
-            <span>CIDR</span>
-            <span>Public & Private Subnets</span>
-            <span>Route Tables</span>
-            <span>Internet Gateway</span>
-            <span>NAT Gateway</span>
-            <span>VPC Peering</span>
-            <span>VPC Endpoints</span>
-            <span>Security Groups</span>
-            <span>Network ACLs</span>
-            <span>IAM Fundamentals</span>
-            <span>IAM Policies</span>
-            <span>IAM Roles</span>
-            <span>Multi-Factor Authentication (MFA)</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <h4>AWS Scalability & Application Services</h4>
-          <div class="skills">
-            <span>Application Load Balancer (ALB)</span>
-            <span>Network Load Balancer (NLB)</span>
-            <span>EC2 Auto Scaling</span>
-            <span>Amazon Route 53</span>
-            <span>Amazon CloudFront</span>
-            <span>AWS Global Accelerator</span>
-            <span>Amazon SQS</span>
-            <span>Amazon SNS</span>
-            <span>AWS Lambda</span>
-            <span>Amazon API Gateway</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <h4>Tools & Technologies</h4>
-          <div class="skills">
-            <span>JSON</span>
-            <span>XML</span>
-            <span>Crystal Reports</span>
-            <span>Visual Studio</span>
-            <span>GitHub</span>
-            <span>Bitbucket</span>
-            <span>Jira</span>
-            <span>CI/CD Exposure</span>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <h4>Strengths</h4>
-          <div class="skills">
-            <span>Production Support</span>
-            <span>Root-Cause Analysis</span>
-            <span>Application Troubleshooting</span>
-            <span>Data Validation</span>
-            <span>Application Refactoring</span>
-            <span>Legacy Modernization</span>
-            <span>SQL Optimization</span>
-            <span>Technical Documentation</span>
-            <span>Unit Testing</span>
-            <span>Code Reviews</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="experience">
-      <div class="section-heading reveal">
-        <p class="section-label">Experience</p>
-        <h3>Professional experience supporting enterprise applications and healthcare technology systems.</h3>
-      </div>
-
-      <div class="timeline">
-        <article class="experience-card reveal">
-          <div class="experience-header">
-            <div>
-              <h4>Software Engineer</h4>
-              <p>Cedar Gate Technologies | U.S.-based Healthcare Technology</p>
-            </div>
-            <span>Aug 2021 – Feb 2025</span>
-          </div>
-
-          <ul>
-            <li>Supported, enhanced, and maintained enterprise healthcare applications built with C#, VB.NET, .NET Framework, ASP.NET Web API, REST APIs, and SQL Server.</li>
-            <li>Worked on EZ-CAP, EZ-NET, and EZ-EDI systems supporting claims processing, capitation adjudication, provider data, payment workflows, reporting, and healthcare operations.</li>
-            <li>Designed, modified, and optimized SQL Server stored procedures, views, functions, joins, and queries for claims, payment, reporting, and data validation workflows.</li>
-            <li>Built and supported HIPAA-compliant EDI transaction processing workflows including 837, 835, and 277 for claims intake, adjudication, reporting, and third-party integrations.</li>
-            <li>Troubleshot production defects, SQL performance issues, data discrepancies, application errors, workflow failures, and user-reported issues using SQL analysis, debugging, logs, and root-cause analysis.</li>
-            <li>Refactored legacy VB.NET modules and enhanced .NET components to improve maintainability, reduce technical debt, preserve backward compatibility, and support incremental modernization.</li>
-            <li>Implemented efficient data access patterns using ADO.NET and parameterized queries to improve reliability, security, and database execution performance for high-volume operations.</li>
-            <li>Worked with JSON and XML data structures for internal and external integrations, data exchange, validation, and healthcare transaction processing.</li>
-            <li>Collaborated with operations, QA, business analysts, product stakeholders, and engineering teams to clarify requirements, translate business rules, and deliver practical technical solutions.</li>
-            <li>Supported application deployments, hotfixes, release activities, technical documentation, defect resolution, and post-release production support.</li>
-            <li>Conducted code reviews, unit testing, debugging, and issue analysis to improve code quality and reduce defects before production deployment.</li>
-            <li>Mentored junior developers on clean coding practices, troubleshooting approaches, development workflows, and .NET/SQL Server best practices.</li>
-          </ul>
-        </article>
-
-        <article class="experience-card reveal">
-          <div class="experience-header">
-            <div>
-              <h4>Software Developer</h4>
-              <p>IMS Software</p>
-            </div>
-            <span>Aug 2020 – Jul 2021</span>
-          </div>
-
-          <ul>
-            <li>Developed and maintained RESTful APIs, ASP.NET MVC applications, and backend services using C#, .NET, Web API, and SQL Server.</li>
-            <li>Designed and optimized SQL Server databases, queries, views, stored procedures, and data access layers for reliable business application workflows.</li>
-            <li>Used Dapper, Entity Framework, and ADO.NET to implement efficient data access and improve maintainability of backend services.</li>
-            <li>Refactored and debugged .NET/C# code to improve application performance, reliability, readability, and long-term supportability.</li>
-            <li>Implemented coding standards, SOLID principles, clean architecture, and separation of concerns to improve maintainability and reduce defects.</li>
-            <li>Built frontend features using AngularJS, JavaScript, HTML, and CSS and integrated them with backend APIs.</li>
-            <li>Collaborated with business stakeholders and cross-functional teams to gather requirements, clarify functionality, and deliver solutions on schedule.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="impact">
-      <div class="section-heading reveal">
-        <p class="section-label">Impact Areas</p>
-        <h3>Areas where I can quickly contribute to engineering and healthcare IT teams.</h3>
-      </div>
-
-      <div class="highlights-grid">
-        <article class="highlight-card reveal">
-          <h4>Healthcare Claims & EDI</h4>
-          <p>
-            Experience supporting claims intake, adjudication, payment, reporting, and HIPAA EDI transactions including
-            837, 835, and 277.
-          </p>
-        </article>
-
-        <article class="highlight-card reveal">
-          <h4>EZ-CAP / EZ-NET / EZ-EDI</h4>
-          <p>
-            Hands-on background with healthcare payer systems involving claims, capitation adjudication, provider data,
-            payment workflows, and operational reporting.
-          </p>
-        </article>
-
-        <article class="highlight-card reveal">
-          <h4>SQL Server Optimization</h4>
-          <p>
-            Strong experience designing, maintaining, and optimizing stored procedures, views, functions, queries, and
-            data validation logic.
-          </p>
-        </article>
-
-        <article class="highlight-card reveal">
-          <h4>Application Support</h4>
-          <p>
-            Comfortable investigating defects, reviewing logs, analyzing SQL/data issues, supporting deployments,
-            documenting changes, and resolving production issues.
-          </p>
-        </article>
-
-        <article class="highlight-card reveal">
-          <h4>Legacy Modernization</h4>
-          <p>
-            Experience refactoring legacy VB.NET and .NET components to improve maintainability, reduce technical debt,
-            and support incremental modernization.
-          </p>
-        </article>
-
-        <article class="highlight-card reveal">
-          <h4>Cross-functional Collaboration</h4>
-          <p>
-            Worked closely with QA, business analysts, operations, product stakeholders, and developers to translate
-            business needs into technical solutions.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="section-heading reveal">
-        <p class="section-label">Projects & Work Highlights</p>
-        <h3>Selected projects and technical focus areas.</h3>
-      </div>
-
-      <div class="project-grid">
-        <article class="project-card reveal">
-          <h4>Healthcare Claims Processing & EDI Workflows</h4>
-          <p>
-            Supported healthcare workflows involving claims intake, adjudication, payment, reporting, provider data,
-            capitation, and HIPAA EDI transactions.
-          </p>
-          <div class="project-tags">
-            <span>EDI 837/835/277</span>
-            <span>Claims</span>
-            <span>SQL Server</span>
-            <span>REST APIs</span>
-          </div>
-        </article>
-
-        <article class="project-card reveal">
-          <h4>Legacy VB.NET to .NET Modernization</h4>
-          <p>
-            Refactored legacy VB.NET modules and enhanced .NET components to improve performance, maintainability,
-            reliability, and long-term supportability.
-          </p>
-          <div class="project-tags">
-            <span>VB.NET</span>
-            <span>C#</span>
-            <span>.NET Framework</span>
-            <span>Refactoring</span>
-          </div>
-        </article>
-
-        <article class="project-card reveal">
-          <h4>SQL Server Reporting & Data Optimization</h4>
-          <p>
-            Designed and optimized stored procedures, views, functions, queries, and validation logic for reporting,
-            processing, and operational workflows.
-          </p>
-          <div class="project-tags">
-            <span>T-SQL</span>
-            <span>Stored Procedures</span>
-            <span>Views</span>
-            <span>Optimization</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="cloud-learning">
-      <div class="section-heading reveal">
-        <p class="section-label">Cloud Learning</p>
-        <h3>Building AWS cloud and infrastructure skills through structured training and hands-on labs.</h3>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <h4>AWS Solutions Architect Associate Training</h4>
-          <p><strong>ThinkCloudly | August 2026 – Present</strong></p>
-          <p>
-            Currently preparing for the AWS Certified Solutions Architect – Associate (SAA-C03) exam. Training is in progress;
-            certification has not yet been earned. Practical labs focus on AWS storage, compute, networking, access control,
-            load balancing, and scalability.
-          </p>
-        </div>
-        <aside class="quick-card reveal">
-          <h4>Hands-on Lab Areas</h4>
-          <ul>
-            <li>Amazon S3 static website hosting, versioning, and storage settings</li>
-            <li>Amazon EC2, AMIs, EBS snapshots, and volume expansion</li>
-            <li>Application Load Balancer and EC2 Auto Scaling</li>
-            <li>VPC subnets, routes, Internet Gateway, NAT Gateway, and VPC peering</li>
-            <li>IAM fundamentals and exploring network ACL rules</li>
-          </ul>
-        </aside>
-      </div>
-
-      <div class="project-grid">
-        <article class="project-card reveal">
-          <h4>AWS S3 Static Website Hosting</h4>
-          <p>Configured Amazon S3 static website hosting and published this portfolio
-            through an S3 website endpoint.</p>
-          <div class="project-tags">
-            <span>Amazon S3</span>
-            <span>Static Website</span>
-            <span>HTML/CSS</span>
-          </div>
-          <div>
-            <a
-              class="contact-link"
-              href="http://kritika-portfolio-bucket.s3-website-us-east-1.amazonaws.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >View Live Portfolio</a>
-          </div>
-        </article>
-
-        <article class="project-card reveal">
-          <h4>EC2 &amp; EBS Infrastructure Management</h4>
-          <p>Practiced launching EC2, installing Apache, creating an AMI and EBS snapshots, and expanding an EBS volume from 8 GiB to 16 GiB with partition and file-system extension.</p>
-          <div class="project-tags"><span>Amazon EC2</span><span>Amazon EBS</span><span>AMI</span><span>Snapshots</span></div>
-        </article>
-
-        <article class="project-card reveal">
-          <h4>Load Balancing &amp; Auto Scaling</h4>
-          <p>Configured an Application Load Balancer and target group with three EC2 instances, then practiced Auto Scaling capacity settings.</p>
-          <div class="project-tags"><span>ALB</span><span>Target Groups</span><span>EC2 Auto Scaling</span></div>
-        </article>
-
-        <article class="project-card reveal">
-          <h4>VPC Networking &amp; Connectivity</h4>
-          <p>Built a custom VPC with subnets, routes, and an Internet Gateway; also practiced NAT Gateway and VPC peering and explored network ACL rules.</p>
-          <div class="project-tags"><span>Amazon VPC</span><span>Routing</span><span>NAT Gateway</span><span>VPC Peering</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section education-section" id="education">
-      <div class="section-heading reveal">
-        <p class="section-label">Education</p>
-        <h3>Academic background.</h3>
-      </div>
-
-      <div class="education-card reveal">
-        <h4>Bachelor of Computer Engineering</h4>
-        <p>Pokhara University | Graduated 2018</p>
-      </div>
-    </section>
-
-    <section class="section contact-section" id="contact">
-      <div class="section-heading reveal">
-        <p class="section-label">Contact</p>
-        <h3>Let’s connect for .NET, SQL Server, Application Support, or Healthcare IT opportunities.</h3>
-      </div>
-
-      <div class="contact-card reveal">
-        <p class="contact-location">
-          Based in Stamford, CT. Open to remote roles and opportunities in Connecticut and New York City.
-        </p>
-
-        <p class="contact-auth">
-          Authorized to work in the U.S. with no sponsorship required.
-        </p>
-
-        <div class="contact-links">
-          <a href="mailto:kritika9775@gmail.com" class="contact-link">Email</a>
-          <a href="https://www.linkedin.com/in/kritikamaharjan/" target="_blank" rel="noopener noreferrer" class="contact-link">LinkedIn</a>
-          <a href="https://github.com/kritikamaharjan" target="_blank" rel="noopener noreferrer" class="contact-link">GitHub</a>
-          <button class="contact-link button-link" id="copyEmail" type="button">Copy Email</button>
-        </div>
-
-        <p class="copy-message" id="copyMessage" aria-live="polite"></p>
-      </div>
-    </section>
-  </main>
-
-  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
-
-  <footer>
-    <p>© <span id="currentYear"></span> Kritika Maharjan | C#/.NET Software Engineer</p>
-  </footer>
-
-  <script src="./script.js?v=4"></script>
+<script>
+var P=[
+{id:"emp-reg",f:1,t:"Employee Registration Application (serverless)",k:"AWS training project, ThinkCloudly",tags:["API Gateway","Lambda","DynamoDB","S3","SNS","IAM","EC2","Vue.js"],
+pr:"A company needs new employees to register once, upload an ID photo and receive a unique employee code, without running a traditional server-side back end.",
+ob:["Combine photo upload and registration into one submission flow","Generate a unique employee code for every registration","Notify by email when a registration completes","Restrict each AWS service with IAM permissions"],
+ar:[["Vue.js frontend on EC2","API Gateway"],["Lambda (Node.js): S3 presigned URL","S3: ID photos"],["Lambda (Python): registration","DynamoDB: atomic counter for employee code","SNS: email notification"]],
+tools:["Vue.js","Amazon EC2","API Gateway","AWS Lambda (Node.js, Python)","Amazon S3","DynamoDB","Amazon SNS","IAM"],
+me:["Hosted the Vue.js frontend on EC2","Exposed the workflow through API Gateway","Used a Node.js Lambda to issue S3 presigned URLs for the ID photo","Used a Python Lambda to register the employee in DynamoDB and publish an SNS email","Scoped service access with IAM"],
+ch:"Photo upload and form registration are normally two separate steps, and every employee needs a unique code.",
+so:"Combined both into a single submission flow, with presigned URLs for the photo and a DynamoDB atomic counter to issue employee codes.",
+ou:"A working serverless registration application using several AWS services together. Key learning: how managed services replace server code for storage, data and notifications."},
+{id:"ems",f:1,gh:"https://github.com/kritikamaharjan/EmployeeManagementSystem",t:"Employee Management System (full stack)",k:"Personal project, on GitHub",tags:["Angular","ASP.NET Core Web API","C#","SQL Server","Dapper"],
+pr:"An organization needs one place to create, view, update and delete employee records and see summary statistics.",
+ob:["Build RESTful CRUD APIs","Show employee statistics on a responsive dashboard","Validate input on the server and return correct HTTP status codes"],
+ar:[["Angular UI (HttpClient, RxJS)","ASP.NET Core Web API","Layered architecture","Dapper","SQL Server"]],
+tools:["Angular","TypeScript","ASP.NET Core Web API","C#","Dapper","SQL Server","CORS","User Secrets"],
+me:["Structured the API in layers","Implemented CRUD endpoints with Dapper","Built the Angular dashboard integrated through HttpClient and RxJS","Added server-side validation and duplicate email handling","Configured CORS and ASP.NET Core User Secrets"],
+ch:"The Angular client and the API run on different origins, and duplicate emails must be rejected cleanly.",
+so:"Configured CORS for the client, added server-side duplicate email handling and returned proper HTTP status codes.",
+ou:"A complete Angular plus ASP.NET Core application with a SQL Server data layer, published on GitHub. Key learning: keeping API contracts, validation and UI behavior consistent."},
+{id:"task",gh:"https://github.com/kritikamaharjan/TaskManagerAPI",t:"TaskManagerAPI",k:"Personal project, ASP.NET Core Web API",tags:["ASP.NET Core","JWT","Dapper","SQL Server"],
+pr:"A task management service needs secured endpoints so only authenticated users can manage tasks.",
+ob:["Provide CRUD functionality for tasks","Secure endpoints with JWT authentication","Keep code maintainable with clear layers"],
+ar:[["Client","JWT-secured Web API","Service layer","Repository","Dapper + stored procedures","SQL Server"]],
+tools:["ASP.NET Core Web API","C#","JWT","Dapper","SQL Server stored procedures"],
+me:["Built CRUD endpoints","Added JWT authentication","Used Repository and Service patterns with DTOs","Connected SQL Server through Dapper and stored procedures"],
+ch:"Protecting endpoints while keeping controllers thin.",so:"Applied JWT authentication with Repository and Service patterns and DTOs.",
+ou:"A secured, layered Web API. Key learning: separating authentication, business logic and data access."},
+{id:"cfn",t:"CloudFormation: Infrastructure as Code",k:"AWS training project",tags:["CloudFormation","YAML/JSON"],
+pr:"Manually built infrastructure is slow to repeat and easy to get wrong.",ob:["Provision infrastructure from templates","Make deployments repeatable"],
+ar:[["YAML/JSON template","CloudFormation stack","AWS resources"]],tools:["AWS CloudFormation","YAML","JSON","AWS CLI"],
+me:["Wrote YAML/JSON templates","Provisioned resources automatically from the templates","Applied scalability and reliability practices"],
+ch:"Describing resources declaratively instead of clicking through the console.",so:"Used templates as the single source of truth for each deployment.",
+ou:"Repeatable infrastructure provisioning from code."},
+{id:"ec2",t:"EC2 deployment and EBS storage management",k:"AWS training project",tags:["EC2","EBS","AMI","Apache"],
+pr:"A web server needs hosting, backup and more disk space.",ob:["Host web content on EC2","Create backups","Grow storage"],
+ar:[["EC2 + Apache","EBS volume","Snapshot","AMI"]],tools:["Amazon EC2","Apache","EBS","AMI","Snapshots"],
+me:["Launched an EC2 instance and configured Apache Web Server","Created AMIs and EBS snapshots","Expanded an EBS volume from 8 GiB to 16 GiB"],
+ch:"Growing an EBS volume does not by itself give the operating system more usable space.",so:"Resized the partition and extended the file system after expanding the volume.",
+ou:"A hosted web server with backup and recovery options and a resized volume."},
+{id:"alb",t:"Application Load Balancing and Auto Scaling",k:"AWS training project",tags:["ALB","Target groups","Auto Scaling"],
+pr:"One server is a single point of failure.",ob:["Spread traffic across instances","Understand scaling settings"],
+ar:[["Users","Application Load Balancer","Target group","3 EC2 instances"]],tools:["Application Load Balancer","EC2","Target groups","EC2 Auto Scaling"],
+me:["Configured an ALB and target groups for three EC2 instances","Practiced Auto Scaling capacity settings"],
+ch:"Routing traffic across several instances reliably.",so:"Used target groups behind an Application Load Balancer.",
+ou:"Practical understanding of scalability and high availability."},
+{id:"vpc",t:"AWS VPC networking and connectivity",k:"AWS training project",tags:["VPC","NAT Gateway","Peering","Transit Gateway"],
+pr:"Cloud workloads need isolated, correctly routed networks.",ob:["Build a custom VPC","Understand connectivity options"],
+ar:[["VPC","Public subnet","Internet Gateway"],["Private subnet","NAT Gateway"],["VPC Peering","Transit Gateway (practiced)"]],tools:["Amazon VPC","Subnets","Route tables","Internet Gateway","NAT Gateway","VPC Peering","Transit Gateway"],
+me:["Built a custom VPC with public and private subnets, route tables and an Internet Gateway","Practiced NAT Gateway, VPC Peering and Transit Gateway configurations"],
+ch:"Getting routing right between public and private subnets.",so:"Configured route tables and gateways for each path.",
+ou:"Working knowledge of AWS network design."},
+{id:"s3",t:"Amazon S3 static website hosting",k:"AWS training project",tags:["S3","HTML","CSS"],
+pr:"A static site needs cheap, simple hosting.",ob:["Host a portfolio site on S3"],
+ar:[["HTML/CSS site","S3 bucket","Website endpoint"]],tools:["Amazon S3","HTML","CSS"],
+me:["Configured S3 static website hosting","Deployed a personal portfolio","Managed bucket and endpoint settings"],
+ch:"Bucket and endpoint settings must match for the site to load.",so:"Managed those settings directly.",
+ou:"A deployed static site. This portfolio uses the same approach."},
+{id:"mig",t:"Database migration strategies",k:"Study project, not an implementation",tags:["Migration planning"],
+pr:"Large databases moving to the cloud must limit downtime and data loss.",ob:["Understand migration planning, performance and validation"],
+ar:[["Plan","Migrate","Validate data integrity"]],tools:["Migration planning concepts"],
+me:["Studied migration strategies, performance optimization and data integrity validation"],
+ch:"Minimizing downtime and data loss.",so:"Studied planning and validation approaches.",ou:"Conceptual understanding of cloud database migration."},
+{id:"log",t:"LogDNA: centralized logging",k:"Practice project",tags:["Logging","Monitoring"],
+pr:"Logs spread across systems slow down troubleshooting.",ob:["Understand centralized log management"],
+ar:[["Applications","Log ingestion","Monitoring tools"]],tools:["LogDNA","Monitoring integrations"],
+me:["Practiced log ingestion and integration with monitoring tools"],
+ch:"Finding issues proactively.",so:"Centralized log analysis.",ou:"Practical understanding of centralized logging."}
+];
+var SK=[
+["C#, VB.NET, .NET Framework","Production in Cedar Gate and IMS healthcare applications; ASP.NET Core in TaskManagerAPI and Employee Management System."],
+["SQL Server and T-SQL","Stored procedures, views and performance tuning in professional work; Dapper with stored procedures in personal projects."],
+["REST APIs and JWT","Web APIs in professional work; JWT-secured API in TaskManagerAPI."],
+["Angular and TypeScript","Front-end at IMS Software and in the Employee Management System."],
+["Healthcare EDI (X12)","Production support of 837, 835, 270/271, 276/277, 278 and 834 workflows."],
+["AWS compute and storage","EC2, EBS, AMI, S3 and load balancing in training projects."],
+["AWS networking and serverless","VPC networking and the Employee Registration application (API Gateway, Lambda, DynamoDB, SNS)."],
+["Infrastructure as code","CloudFormation templates in a training project."]];
+var H="";P.forEach(function(p,i){var a=p.ar.map(function(l){return'<div class="lane">'+l.map(function(n,j){return(j?'<span class="ar" aria-hidden="true">&rarr;</span>':'')+'<span class="n">'+n+'</span>'}).join("")+'</div>'}).join("");
+H+='<details class="proj'+(p.f?' f':'')+'"'+(p.f?' open':'')+' id="'+p.id+'"><summary><div><span class="pill">'+p.k+'</span><h3>'+p.t+'</h3><p>'+p.pr+'</p><div style="margin-top:10px">'+p.tags.map(function(t){return'<span class="tag">'+t+'</span>'}).join("")+'</div></div></summary><div class="body"><div class="cols"><div><h4>Business problem or scenario</h4><p>'+p.pr+'</p><h4>Objectives</h4><ul>'+p.ob.map(function(o){return'<li>'+o+'</li>'}).join("")+'</ul></div><div><h4>Tools and technologies</h4><p>'+p.tools.map(function(t){return'<span class="tag">'+t+'</span>'}).join("")+'</p><h4>Implementation methodology</h4><ol>'+p.me.map(function(o){return'<li>'+o+'</li>'}).join("")+'</ol></div></div><h4>Technical architecture and workflow</h4><div class="arch">'+a+'</div><div class="ev"><h4>Screenshots and evidence</h4><div class="shot"><img src="images/'+p.id+'.png" alt="Screenshot of '+p.t+'" onerror="this.closest(\'.ev\').remove()"></div></div><div class="cols"><div><h4>Challenge encountered</h4><p>'+p.ch+'</p></div><div><h4>Solution implemented</h4><p>'+p.so+'</p></div></div><h4>Final outcome and key learnings</h4><p>'+p.ou+'</p>'+(p.gh?'<p><a class="btn o" href="'+p.gh+'" target="_blank" rel="noopener">View source on GitHub</a></p>':'')+'</div></details>'});
+document.getElementById("plist").innerHTML=H;
+document.getElementById("sk").innerHTML=SK.map(function(s){return'<div class="box"><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>'}).join("");
+var T={};P.forEach(function(p){p.tools.forEach(function(t){T[t]=1})});
+document.getElementById("tl").innerHTML=Object.keys(T).map(function(t){return'<span class="tag">'+t+'</span>'}).join("");
+var r=document.documentElement,b=document.getElementById("tg"),th=null;
+try{th=localStorage.getItem("theme")}catch(e){}
+if(!th)th=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+function ap(){r.setAttribute("data-theme",th);b.textContent=th=="dark"?"Light mode":"Dark mode"}
+b.onclick=function(){th=th=="dark"?"light":"dark";try{localStorage.setItem("theme",th)}catch(e){}ap()};ap();
+</script>
 </body>
 </html>
